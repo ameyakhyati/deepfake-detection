@@ -1,0 +1,51 @@
+seed: 1107
+
+data:
+  ffpp_dir: "dataset/ffpp_dataset"
+  dfdc_train_dir: "dataset/dfdc_dataset/dfdc_train"
+  dfdc_val_dir: "dataset/dfdc_dataset/dfdc_val"
+  dfdc_eval_dir: "dataset/dfdc_dataset/dfdc_eval"
+  compression: "c23"
+  ffpp_train_categories:
+    - "deepfakes"
+  ffpp_unseen_categories:
+    - "face2face"
+    - "faceswap"
+    - "neuraltextures"
+    - "faceshifter"
+  val_size: 0.15
+  ffpp_eval_size: 0.40
+  alternate_dfdc_fakes: true
+  num_frames: 16
+  img_size: 224
+  use_face_crop: true
+  face_padding: 0.25
+  use_augmentation: true
+  batch_size: 8
+  num_workers: 8
+  prefetch_factor: 2
+  pin_memory: true
+
+model:
+  num_classes: 2
+  lstm_hidden_size: 512
+  lstm_layers: 1
+  dropout: 0.5
+  pretrained: true
+  freeze_backbone: false
+  use_leaky_relu: true
+  temporal_pool: "last"
+
+train:
+  epochs: 20
+  lr: 0.00003
+  backbone_lr: 0.00002
+  weight_decay: 0.001
+  label_smoothing: 0.05
+  scheduler: "reduce_on_plateau"
+  lr_factor: 0.5
+  lr_patience: 2
+  min_lr: 0.000001
+  use_amp: true
+  grad_clip: 1.0
+  output_dir: "output"
